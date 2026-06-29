@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>ReCommander</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="spinner"></div>
+      <p id="load-status">Loading cards, might take a while...</p>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="app" class="hidden">
+    <header>
+      <div class="header-stats">
+        <div class="stat-pill rated">
+          <span id="rated-count">0</span> rated
+        </div>
+        <div class="confidence-meter" title="Algorithm confidence">
+          <div class="confidence-track">
+            <div class="confidence-fill" id="confidence-fill"></div>
+          </div>
+          <span class="confidence-text" id="confidence-label">0% match</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left / Top: Card swipe area -->
+      <div class="swipe-column">
+        <main id="card-area">
+          <div id="card-stack"></div>
+          <div id="swipe-hints">
+            <div class="hint hint-left">← Pass</div>
+            <div class="hint hint-right">Like →</div>
+          </div>
+          <div id="empty-state" class="hidden">
+            <p>No more cards!</p>
+            <p>You liked <b id="final-liked">0</b> commanders.</p>
+            <button id="btn-restart">Start Over</button>
+          </div>
+        </main>
+      </div>
+
+      <!-- Right / Bottom: Recommendations -->
+      <div class="rec-column">
+        <section class="rec-section" id="sec-like">
+          <div class="rec-header">
+            <h3>You might like</h3>
+            <span class="rec-badge" id="rec-like-count">0</span>
+          </div>
+          <div class="rec-grid" id="rec-like">
+            <p class="rec-empty">Rate cards to get recommendations</p>
+          </div>
+        </section>
+
+        <section class="rec-section" id="sec-dislike">
+          <div class="rec-header">
+            <h3>You may dislike</h3>
+            <span class="rec-badge" id="rec-dislike-count">0</span>
+          </div>
+          <div class="rec-grid" id="rec-dislike">
+            <p class="rec-empty">Rate cards to get recommendations</p>
+          </div>
+        </section>
+
+        <section class="taste-section" id="sec-colors">
+          <div class="rec-header">
+            <h3>Color Identity</h3>
+          </div>
+          <div class="color-radar-wrap">
+            <canvas id="color-radar" width="200" height="200"></canvas>
+          </div>
+          <div class="color-legend">
+            <span class="legend-item" data-color="W"><i></i>White</span>
+            <span class="legend-item" data-color="U"><i></i>Blue</span>
+            <span class="legend-item" data-color="B"><i></i>Black</span>
+            <span class="legend-item" data-color="R"><i></i>Red</span>
+            <span class="legend-item" data-color="G"><i></i>Green</span>
+          </div>
+        </section>
+
+        <section class="taste-section" id="sec-cmc">
+          <div class="rec-header">
+            <h3>Mana Curve</h3>
+          </div>
+          <div class="cmc-chart" id="cmc-chart">
+            <div class="cmc-bar" data-cmc="1">
+              <div class="cmc-fill"></div>
+              <span class="cmc-label">1</span>
+            </div>
+            <div class="cmc-bar" data-cmc="2">
+              <div class="cmc-fill"></div>
+              <span class="cmc-label">2</span>
+            </div>
+            <div class="cmc-bar" data-cmc="3">
+              <div class="cmc-fill"></div>
+              <span class="cmc-label">3</span>
+            </div>
+            <div class="cmc-bar" data-cmc="4">
+              <div class="cmc-fill"></div>
+              <span class="cmc-label">4</span>
+            </div>
+            <div class="cmc-bar" data-cmc="5">
+              <div class="cmc-fill"></div>
+              <span class="cmc-label">5</span>
+            </div>
+            <div class="cmc-bar" data-cmc="6">
+              <div class="cmc-fill"></div>
+              <span class="cmc-label">6+</span>
+            </div>
+          </div>
+          <div class="cmc-stats">
+            <span class="cmc-stat">Avg CMC: <b id="avg-cmc">—</b></span>
+          </div>
+        </section>
+
+        <section class="rec-section" id="sec-history-like">
+          <div class="rec-header">
+            <h3>Your Likes</h3>
+            <span class="rec-badge" id="history-like-count">0</span>
+          </div>
+          <div class="rec-grid" id="history-like">
+            <p class="rec-empty">No likes yet</p>
+          </div>
+        </section>
+
+        <section class="rec-section" id="sec-history-pass">
+          <div class="rec-header">
+            <h3>Your Passes</h3>
+            <span class="rec-badge" id="history-pass-count">0</span>
+          </div>
+          <div class="rec-grid" id="history-pass">
+            <p class="rec-empty">No passes yet</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image viewer modal -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <button id="modal-close" aria-label="Close">✕</button>
+      <img id="modal-img" src="" alt="">
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
